@@ -1,0 +1,41 @@
+{
+  "application_credentials": {
+    "description": "Lege in [Google Cloud]({oauth_creds_url}) einen OAuth-Client vom Typ *Webanwendung* mit der Weiterleitungs-URI `https://my.home-assistant.io/redirect/oauth` an, aktiviere die People API und stelle den [Zustimmungsbildschirm]({oauth_consent_url}) auf *In Produktion* (sonst meldet Google Dich nach 7 Tagen ab). Einzelheiten: [Anleitung]({more_info_url})."
+  },
+  "config": {
+    "step": {
+      "pick_implementation": { "title": "Anmeldeverfahren wählen" },
+      "reauth_confirm": { "title": "Erneut anmelden", "description": "Google Contacts braucht eine neue Anmeldung bei Google." }
+    },
+    "abort": {
+      "already_configured": "Dieses Google-Konto ist schon eingerichtet.",
+      "already_in_progress": "Die Einrichtung läuft bereits.",
+      "cannot_connect": "Das Google-Konto konnte nicht gelesen werden.",
+      "missing_credentials": "Noch keine Anmeldedaten – zuerst Deinen Google-OAuth-Client eintragen.",
+      "missing_configuration": "Die Integration ist nicht konfiguriert. Bitte der Anleitung folgen.",
+      "authorize_url_timeout": "Zeitüberschreitung beim Erzeugen der Anmeldeadresse.",
+      "no_url_available": "Keine Adresse verfügbar.",
+      "oauth_error": "Ungültige Token-Daten erhalten.",
+      "oauth_failed": "Fehler beim Abrufen des Zugriffstokens.",
+      "oauth_timeout": "Zeitüberschreitung beim Abrufen des Tokens.",
+      "oauth_unauthorized": "Anmeldung abgelehnt.",
+      "user_rejected_authorize": "Kontoverknüpfung abgelehnt.",
+      "reauth_successful": "Erneute Anmeldung erfolgreich.",
+      "wrong_account": "Bitte mit demselben Google-Konto wie bisher anmelden."
+    },
+    "create_entry": { "default": "Erfolgreich angemeldet." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Angezeigte Kontakte",
+        "data": { "groups": "Nur diese Labels", "photo_only": "Nur Kontakte mit Bild" },
+        "data_description": { "groups": "Leer = alle Kontakte." }
+      }
+    }
+  },
+  "entity": {
+    "sensor": { "contacts": { "name": "Kontakte", "unit_of_measurement": "Kontakte" } },
+    "calendar": { "birthdays": { "name": "Geburtstage" } }
+  }
+}
