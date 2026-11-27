@@ -28,6 +28,9 @@ class OAuth2FlowHandler(config_entry_oauth2_flow.AbstractOAuth2FlowHandler, doma
         return {"scope": " ".join(OAUTH2_SCOPES), "access_type": "offline", "prompt": "consent"}
 
     async def async_oauth_create_entry(self, data: dict[str, Any]) -> ConfigFlowResult:
+        # Google lets the user untick single permissions; without the contacts permission nothing works
+        if OAUTH2_SCOPES[0] not in str(data[CONF_TOKEN].get("scope") or ""):
+            return self.async_abort(reason="missing_contacts_scope")
         web = aiohttp_client.async_get_clientsession(self.hass)
         try:
             async with web.get(USERINFO_URL, headers={"Authorization": f"Bearer {data[CONF_TOKEN][CONF_ACCESS_TOKEN]}"}) as resp:

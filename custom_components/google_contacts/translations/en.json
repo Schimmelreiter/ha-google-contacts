@@ -4,8 +4,13 @@
   },
   "config": {
     "step": {
-      "pick_implementation": { "title": "Pick authentication method" },
-      "reauth_confirm": { "title": "Reauthenticate", "description": "Google Contacts needs you to log in to Google again." }
+      "pick_implementation": {
+        "title": "Pick authentication method"
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate",
+        "description": "Google Contacts needs you to log in to Google again."
+      }
     },
     "abort": {
       "already_configured": "This Google account is already set up.",
@@ -21,21 +26,38 @@
       "oauth_unauthorized": "OAuth authorization error while obtaining access token.",
       "user_rejected_authorize": "Account linking rejected.",
       "reauth_successful": "Reauthentication was successful.",
-      "wrong_account": "Please log in with the same Google account as before."
+      "wrong_account": "Please log in with the same Google account as before.",
+      "missing_contacts_scope": "Google did not grant access to your contacts. Start again and tick “See and download your contacts” on Google’s permission screen."
     },
-    "create_entry": { "default": "Successfully authenticated." }
+    "create_entry": {
+      "default": "Successfully authenticated."
+    }
   },
   "options": {
     "step": {
       "init": {
         "title": "Contacts to show",
-        "data": { "groups": "Only these labels", "photo_only": "Only contacts with a picture" },
-        "data_description": { "groups": "Empty = all contacts." }
+        "data": {
+          "groups": "Only these labels",
+          "photo_only": "Only contacts with a picture"
+        },
+        "data_description": {
+          "groups": "Empty = all contacts."
+        }
       }
     }
   },
   "entity": {
-    "sensor": { "contacts": { "name": "Contacts", "unit_of_measurement": "contacts" } },
-    "calendar": { "birthdays": { "name": "Birthdays" } }
+    "sensor": {
+      "contacts": {
+        "name": "Contacts",
+        "unit_of_measurement": "contacts"
+      }
+    },
+    "calendar": {
+      "birthdays": {
+        "name": "Birthdays"
+      }
+    }
   }
 }

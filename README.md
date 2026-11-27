@@ -24,7 +24,7 @@ Google needs an OAuth client of your own (free, about 10 minutes):
 5. *Branding*: app home page and privacy policy link (required for publishing; any page of yours).
 6. *Audience* → **Publish app** (status *In production*). In *Testing* status Google logs you out after 7 days. Google then shows a one-time “Google hasn’t verified this app” screen when you log in – choose *Advanced* → *Go to …*; that is expected for a private client.
 7. *Clients* → *Create client*: type **Web application**, authorized redirect URI `https://my.home-assistant.io/redirect/oauth`. Keep client ID and secret.
-8. Home Assistant → *Settings* → *Devices & services* → *Add integration* → **Google Contacts**. Enter client ID and secret when asked, log in with Google.
+8. Home Assistant → *Settings* → *Devices & services* → *Add integration* → **Google Contacts**. Enter client ID and secret when asked, log in with Google. On Google’s permission screen tick **“See and download your contacts”** – without it the integration stops with a hint.
 
 ## Contact format (version 1)
 

@@ -63,7 +63,8 @@ async def test_config_flow(hass: HomeAssistant, hass_client_no_auth, aioclient_m
     client = await hass_client_no_auth()
     resp = await client.get(f"/auth/external/callback?code=abcd&state={state}")
     assert resp.status == 200
-    aioclient_mock.post(OAUTH2_TOKEN, json={"refresh_token": "rt", "access_token": "at", "type": "Bearer", "expires_in": 3600})
+    aioclient_mock.post(OAUTH2_TOKEN, json={"refresh_token": "rt", "access_token": "at", "type": "Bearer", "expires_in": 3600,
+                                            "scope": "https://www.googleapis.com/auth/contacts.readonly openid"})
     aioclient_mock.get(USERINFO_URL, json={"sub": "sub-1", "email": "alex@example.org"})
     _mock_api(aioclient_mock)
     result = await hass.config_entries.flow.async_configure(result["flow_id"])
@@ -118,3 +119,14 @@ def test_contact_and_birthday_helpers() -> None:
     assert next_birthday((None, 2, 29), date(2027, 1, 1)) == date(2027, 2, 28)
     assert next_birthday((None, 2, 29), date(2028, 1, 1)) == date(2028, 2, 29)
     assert next_birthday((None, 1, 1), date(2027, 6, 1)) == date(2028, 1, 1)
+
+
+@pytest.mark.usefixtures("current_request_with_host")
+async def test_config_flow_without_contacts_permission(hass: HomeAssistant, hass_client_no_auth, aioclient_mock, creds) -> None:
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    state = config_entry_oauth2_flow._encode_jwt(hass, {"flow_id": result["flow_id"], "redirect_uri": "https://example.com/auth/external/callback"})
+    client = await hass_client_no_auth()
+    await client.get(f"/auth/external/callback?code=abcd&state={state}")
+    aioclient_mock.post(OAUTH2_TOKEN, json={"refresh_token": "rt", "access_token": "at", "type": "Bearer", "expires_in": 3600, "scope": "openid"})
+    result = await hass.config_entries.flow.async_configure(result["flow_id"])
+    assert result["type"] == "abort" and result["reason"] == "missing_contacts_scope"

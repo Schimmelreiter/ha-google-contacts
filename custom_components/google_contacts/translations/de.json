@@ -4,8 +4,13 @@
   },
   "config": {
     "step": {
-      "pick_implementation": { "title": "Anmeldeverfahren wählen" },
-      "reauth_confirm": { "title": "Erneut anmelden", "description": "Google Contacts braucht eine neue Anmeldung bei Google." }
+      "pick_implementation": {
+        "title": "Anmeldeverfahren wählen"
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "Google Contacts braucht eine neue Anmeldung bei Google."
+      }
     },
     "abort": {
       "already_configured": "Dieses Google-Konto ist schon eingerichtet.",
@@ -21,21 +26,38 @@
       "oauth_unauthorized": "Anmeldung abgelehnt.",
       "user_rejected_authorize": "Kontoverknüpfung abgelehnt.",
       "reauth_successful": "Erneute Anmeldung erfolgreich.",
-      "wrong_account": "Bitte mit demselben Google-Konto wie bisher anmelden."
+      "wrong_account": "Bitte mit demselben Google-Konto wie bisher anmelden.",
+      "missing_contacts_scope": "Google hat keinen Zugriff auf Deine Kontakte erteilt. Bitte neu starten und auf der Google-Seite das Häkchen bei „Kontakte ansehen und herunterladen“ setzen."
     },
-    "create_entry": { "default": "Erfolgreich angemeldet." }
+    "create_entry": {
+      "default": "Erfolgreich angemeldet."
+    }
   },
   "options": {
     "step": {
       "init": {
         "title": "Angezeigte Kontakte",
-        "data": { "groups": "Nur diese Labels", "photo_only": "Nur Kontakte mit Bild" },
-        "data_description": { "groups": "Leer = alle Kontakte." }
+        "data": {
+          "groups": "Nur diese Labels",
+          "photo_only": "Nur Kontakte mit Bild"
+        },
+        "data_description": {
+          "groups": "Leer = alle Kontakte."
+        }
       }
     }
   },
   "entity": {
-    "sensor": { "contacts": { "name": "Kontakte", "unit_of_measurement": "Kontakte" } },
-    "calendar": { "birthdays": { "name": "Geburtstage" } }
+    "sensor": {
+      "contacts": {
+        "name": "Kontakte",
+        "unit_of_measurement": "Kontakte"
+      }
+    },
+    "calendar": {
+      "birthdays": {
+        "name": "Geburtstage"
+      }
+    }
   }
 }
